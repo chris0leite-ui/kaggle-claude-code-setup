@@ -1,5 +1,7 @@
 # Kaggle / ML Competition Playbook
 
+<!-- Default branch: main -->
+
 Portable scaffold + skill for Kaggle-style ML competitions. Clone once,
 point Claude Code at it at the start of every new competition to get:
 
