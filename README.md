@@ -21,6 +21,8 @@ template/                               Folder tree to drop into a new competiti
   brief.md                              Host-material paste target.
   requirements.txt                      Common ML stack, with optional deps commented out.
   .gitignore                            Ignores data/, unpinned submissions, caches.
+  src/                                  Portable helpers: data splits, CV, EDA, tuning, distribution-shift.
+  tests/                                Pytest suite covering src/.
   {data,submissions,notebooks,scripts,plots,legacy}/.gitkeep
 .claude/skills/kaggle-kickoff/SKILL.md  /kaggle-kickoff — Day 1 walk-through.
 ```
@@ -66,6 +68,8 @@ and daily-log initialisation.
 | `scripts/` | Reproducible analysis and submission-builder scripts. |
 | `plots/` | High-signal diagnostics, organised by topic. |
 | `legacy/` | Archive of exploratory code, stale plots, dead ends. |
+| `src/` | Portable helpers (CV, holdout split, EDA, tuning, distribution-shift KS). |
+| `tests/` | Pytest suite for `src/`. Move to `legacy/` once the pipeline stabilises. |
 
 ## Maintaining the scaffold
 

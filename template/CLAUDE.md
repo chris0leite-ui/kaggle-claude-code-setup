@@ -25,6 +25,8 @@ kaggle competitions download -c <slug> -p data/ && unzip -o data/<slug>.zip -d d
 ## Architecture
 
 ```
+src/           Portable helpers: CV, holdout split, EDA, tuning, distribution-shift diagnostics.
+tests/         Pytest suite for src/. Run `pytest tests/`.
 notebooks/     Narrative notebooks. Final submission notebook lives here.
 scripts/       Reproducible analysis and submission-builder scripts.
 data/          Competition data (gitignored).
@@ -37,6 +39,12 @@ LEARNINGS.md   Portable patterns for future competitions.
 REPORT.md      Work report: observations, models, results, rejected ideas.
 README.md      TL;DR + reproduction instructions.
 ```
+
+**Archiving `src/`**: Red-green TDD against `src/` + `tests/` pays off
+during early modelling (clean preprocessor interfaces, fold-level
+metric correctness). It becomes friction during DGP archaeology /
+seed-recovery phases, where one-off scripts are faster. Plan to move
+`src/` and `tests/` to `legacy/` once the pipeline stabilises.
 
 ## Session log
 
