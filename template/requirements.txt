@@ -1,0 +1,23 @@
+pandas
+numpy
+scikit-learn
+scipy
+matplotlib
+statsmodels
+pytest
+
+# Tabular models — uncomment as needed
+# lightgbm
+# xgboost
+# catboost
+# pygam
+# interpret-core
+# shap
+
+# Causal discovery — uncomment if doing DGP archaeology
+# causal-learn
+# lingam
+# networkx
+
+# Kaggle CLI
+kaggle

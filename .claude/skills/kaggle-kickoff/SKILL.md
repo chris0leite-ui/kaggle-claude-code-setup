@@ -1,21 +1,59 @@
 ---
 name: kaggle-kickoff
-description: Use at the start of a new Kaggle/ML competition to walk through Day 1 setup — brief.md collection, LB submission budget, current rank, deadline, between-session channels, tooling and credential check, daily log bootstrap. Invoke on the very first session in a new competition repo.
+description: Use at the start of a new Kaggle/ML competition to walk through Day 1 setup — folder structure bootstrap, brief.md collection, LB submission budget, current rank, deadline, between-session channels, tooling and credential check, daily log bootstrap. Invoke on the very first session in a new competition repo.
 ---
 
 # Kaggle kickoff
 
-Goal: by the end of this walk-through, the competition repo has a
-`brief.md`, an up-to-date `CLAUDE.md` daily log section, a known LB
-submission budget and rank, and a working `kaggle` CLI with credentials.
+Goal: by the end of this walk-through, the competition repo has the
+standard folder structure, a `brief.md`, an up-to-date `CLAUDE.md`
+daily log section, a known LB submission budget and rank, and a
+working `kaggle` CLI with credentials.
 
 Work through each step in order. Ask the user one question per step
 (or a small group) and wait for the answer before moving on. Do not
 batch.
 
+## Step 0 — bootstrap folder structure
+
+Check whether the competition repo already has the canonical layout
+(`data/`, `submissions/`, `notebooks/`, `scripts/`, `plots/`,
+`legacy/`, plus `CLAUDE.md`, `LEARNINGS.md`, `REPORT.md`, `README.md`,
+`requirements.txt`, `.gitignore`, `brief.md`).
+
+If anything is missing, copy from the `template/` tree in the
+kaggle-claude-code-setup playbook repo. The user may have this checked
+out locally, or you can fetch it:
+
+```bash
+# if already checked out locally
+cp -r <playbook-repo>/template/. .
+
+# otherwise fetch the claude/kaggle-playbook branch into a scratch dir
+git clone -b claude/kaggle-playbook \
+  https://github.com/chris0leite-ui/kaggle-claude-code-setup.git \
+  /tmp/kaggle-playbook
+cp -r /tmp/kaggle-playbook/template/. .
+```
+
+The template ships with placeholder `.gitkeep` files in each directory
+and stub `CLAUDE.md` / `README.md` / `LEARNINGS.md` / `REPORT.md` /
+`brief.md` / `.gitignore` / `requirements.txt` files — fill in the
+competition-specific bits in later steps rather than editing the
+template directly. Do **not** overwrite any file that already has
+content; ask first.
+
+After copying, confirm with the user:
+
+- Does the `requirements.txt` list match the stack they plan to use?
+  Uncomment the commented-out model/causal-discovery lines as needed.
+- Is the `.gitignore` acceptable? (e.g. some competitions ship large
+  non-CSV data that needs an added rule.)
+
 ## Step 1 — brief.md
 
-Ask the user to paste:
+The template ships with a `brief.md` stub. Ask the user to paste into
+it:
 
 - competition description
 - rules page
@@ -23,11 +61,11 @@ Ask the user to paste:
 - data description
 - any host forum/notebook comments they consider relevant
 
-Save verbatim as `brief.md` in the repo root. Before moving on, scan
-it for **invariances and constraints** (e.g. "test must be in the
-convex hull of training", "metric is MAE not RMSE", "only tabular
-features allowed"). Note anything that could constrain the DGP or the
-modelling approach.
+Save verbatim — do not paraphrase. Before moving on, scan it for
+**invariances and constraints** (e.g. "test must be in the convex
+hull of training", "metric is MAE not RMSE", "only tabular features
+allowed") and fill in the "Flagged invariances / constraints" list at
+the bottom of `brief.md`.
 
 ## Step 2 — LB submission budget
 
@@ -37,10 +75,11 @@ Ask:
 - total submission limit
 - submissions already spent (0 if fresh)
 
-Record in `CLAUDE.md` under a "Submission budget" heading. Going
-forward, rank candidate submissions by **expected information gain**,
-not CV score alone — a submission that discriminates between two
-hypotheses is worth more than one that re-confirms a leader.
+Update the "LB submission budget" line in the `## Competition` section
+of `CLAUDE.md`. Going forward, rank candidate submissions by
+**expected information gain**, not CV score alone — a submission that
+discriminates between two hypotheses is worth more than one that
+re-confirms a leader.
 
 ## Step 3 — current LB state
 
@@ -102,11 +141,10 @@ Verify with `kaggle competitions list -s <slug>` or similar.
 
 ## Step 7 — initialise the daily log
 
-Add to `CLAUDE.md` near the top:
+The template's `CLAUDE.md` already has a `## Session log` and
+`## Hypothesis board` scaffold. Fill in today's kickoff entry:
 
 ```
-## Session log
-
 ### YYYY-MM-DD — kickoff
 
 - Goal: ...
@@ -115,23 +153,13 @@ Add to `CLAUDE.md` near the top:
 - Next bet: ...
 ```
 
-Fill in today's entry with what we just accomplished in this kickoff.
 Keep each future session entry to one paragraph; the full narrative
 log stays underneath.
 
 ## Step 8 — hypothesis board
 
-Add a lightweight board to `CLAUDE.md`:
-
-```
-## Hypothesis board
-
-- **Open**: ...
-- **Ruled out**: ...
-- **Parked**: ...
-```
-
-Seed it from anything `brief.md` or Step 1 surfaced. Update as the
+Seed the `## Hypothesis board` section (`Open` / `Ruled out` /
+`Parked`) from anything `brief.md` or Step 1 surfaced. Update as the
 competition progresses.
 
 ## Handoff
